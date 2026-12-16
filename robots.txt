@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://electromedicinagranada.github.io/sitemap.xml
