@@ -1005,3 +1005,159 @@
     </section>
 
     <!-- Formulario de Solicitudes -->
+    <section id="solicitud">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <span class="pill">Atención Directa en Granada</span>
+            <h2>Envíanos tu Solicitud de Reparación o Mantenimiento</h2>
+            <p>
+              Rellena el formulario y te responderemos a la mayor brevedad con valoración técnica, disponibilidad de desplazamiento o propuesta de contrato preventivo anual.
+            </p>
+
+            <div class="info-cards">
+              <div class="info-item">
+                <strong>Zona de Cobertura Principal</strong>
+                <span>Granada capital, área metropolitana, Costa Tropical, Guadix, Baza, Loja y provincias limítrofes (Jaén, Málaga, Almería, Córdoba).</span>
+              </div>
+              <div class="info-item">
+                <strong>Contacto Directo</strong>
+                <!-- Sustituye por tu correo y teléfono reales -->
+                <span>Email: contacto@teseo-electromedicina.es<br />Teléfono / WhatsApp: +34 600 000 000</span>
+              </div>
+              <div class="info-item">
+                <strong>Horario de Asistencia</strong>
+                <span>Lunes a Viernes · Urgencias de quirófano o equipos críticos bajo aviso prioritario.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- IMPORTANTE: Sustituye TU_CODIGO_FORMSPREE por el ID de tu formulario gratuito de formspree.io -->
+          <form id="teseo-form" action="https://formspree.io/f/TU_CODIGO_FORMSPREE" method="POST">
+            <div class="form-row">
+              <div>
+                <label for="nombre">Nombre o Clínica / Centro *</label>
+                <input type="text" id="nombre" name="Nombre_o_Clinica" placeholder="Ej. Clínica Dental / Dr. García" required />
+              </div>
+              <div>
+                <label for="localidad">Localidad *</label>
+                <input type="text" id="localidad" name="Localidad" placeholder="Ej. Granada capital, Motril, Armilla..." required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="email">Correo electrónico *</label>
+                <input type="email" id="email" name="email" placeholder="tucorreo@clinica.es" required />
+              </div>
+              <div>
+                <label for="telefono">Teléfono de contacto *</label>
+                <input type="tel" id="telefono" name="Telefono" placeholder="600 000 000" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="servicio">Tipo de solicitud *</label>
+              <select id="servicio" name="Tipo_de_Solicitud" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="Reparación de avería">Reparación de equipo averiado</option>
+                <option value="Mantenimiento preventivo / Contrato anual">Mantenimiento preventivo / Contrato anual</option>
+                <option value="Certificación Seguridad Eléctrica UNE-EN 62353">Certificación de Seguridad Eléctrica (UNE-EN 62353)</option>
+                <option value="Verificación funcional / Calibración">Verificación funcional con equipos certificados</option>
+                <option value="Consulta técnica general">Otra consulta técnica</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="equipo">Equipo(s), marca/modelo y descripción de la solicitud *</label>
+              <textarea id="equipo" name="Detalle_Equipos_y_Problema" placeholder="Ej. Desfibrilador / ECG / Mesa de anestesia / Cámara climática / Ultrasonidos... Indica marca, modelo aproximado y qué fallo presenta o cuántos equipos deseas revisar." required></textarea>
+            </div>
+
+            <!-- Campo anti-spam invisible para Formspree -->
+            <input type="text" name="_gotcha" style="display:none" />
+            <input type="hidden" name="_subject" value="Nueva solicitud web TESEO Electromedicina Granada" />
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="privacidad" name="Acepta_Privacidad" required />
+              <label for="privacidad" style="font-weight:400; margin:0;">
+                Acepto el envío de mis datos únicamente para que TESEO gestione esta solicitud técnica o presupuesto, sin cesión a terceros.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.95rem;">
+              Enviar Solicitud Técnica
+            </button>
+
+            <div id="form-status" class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>TESEO · Technical Service Outsourcing</strong><br />
+        <span>Reparación, mantenimiento preventivo y seguridad eléctrica de electromedicina en Granada.</span>
+      </div>
+      <div>
+        <span>© <span id="year"></span> TESEO Electromedicina · Granada, España</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón directo WhatsApp (cambia 34600000000 por tu número real con prefijo 34, o bórralo si no quieres WhatsApp) -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/34600000000?text=Hola%20TESEO,%20necesito%20asistencia%20t%C3%A9cnica%20de%20electromedicina%20en%20Granada"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp con TESEO"
+  >
+    WhatsApp Técnico
+  </a>
+
+  <script>
+    // Año automático en el pie de página
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Envío limpio mediante AJAX a Formspree sin salir de la página
+    const form = document.getElementById("teseo-form");
+    const statusBox = document.getElementById("form-status");
+
+    form.addEventListener("submit", async function (event) {
+      if (form.action.includes("TU_CODIGO_FORMSPREE")) {
+        event.preventDefault();
+        statusBox.className = "form-status err";
+        statusBox.textContent = "Falta configurar el código gratuito de Formspree en el atributo action del formulario (sustituye TU_CODIGO_FORMSPREE).";
+        return;
+      }
+
+      event.preventDefault();
+      const data = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: data,
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          statusBox.className = "form-status ok";
+          statusBox.textContent = "¡Solicitud enviada correctamente! Nos pondremos en contacto contigo muy pronto.";
+          form.reset();
+        } else {
+          statusBox.className = "form-status err";
+          statusBox.textContent = "No se pudo enviar la solicitud en este momento. Por favor, revisa los campos o contáctanos por teléfono/email.";
+        }
+      } catch (error) {
+        statusBox.className = "form-status err";
+        statusBox.textContent = "Error de conexión al enviar el formulario. Inténtalo de nuevo en unos segundos.";
+      }
+    });
+  </script>
+</body>
+</html>  
